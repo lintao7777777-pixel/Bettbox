@@ -34,10 +34,12 @@ OutlinedBorder tvFabShape(OutlinedBorder shape, ColorScheme colorScheme) {
 FloatingActionButtonThemeData tvFloatingActionButtonTheme(
   ColorScheme colorScheme,
 ) {
-  if (!globalState.isAndroidTV) return _defaultFabTheme;
-  return _defaultFabTheme.copyWith(
-    shape: tvFabShape(_defaultFabShape, colorScheme),
+  final theme = _defaultFabTheme.copyWith(
+    backgroundColor: colorScheme.cardColor,
+    foregroundColor: colorScheme.primary,
   );
+  if (!globalState.isAndroidTV) return theme;
+  return theme.copyWith(shape: tvFabShape(_defaultFabShape, colorScheme));
 }
 
 class _TvFocusOutlinedBorder extends OutlinedBorder

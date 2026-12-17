@@ -178,9 +178,12 @@ class CommonCard extends StatelessWidget {
   Color getBackgroundColor(BuildContext context, Set<WidgetState> states) {
     final colorScheme = context.colorScheme;
     final base = isSelected
-        ? (type == CommonCardType.filled
-              ? colorScheme.secondaryContainer.opacity80
-              : colorScheme.secondaryContainer)
+        ? Color.alphaBlend(
+            colorScheme.primary.withValues(
+              alpha: colorScheme.brightness == Brightness.light ? 0.10 : 0.16,
+            ),
+            colorScheme.cardColor,
+          )
         : colorScheme.cardColor;
     final tint = states.contains(WidgetState.pressed)
         ? 0.07
