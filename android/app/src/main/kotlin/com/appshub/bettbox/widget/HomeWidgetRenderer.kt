@@ -92,6 +92,11 @@ class HomeWidgetRenderer(
         }
         val views = RemoteViews(context.packageName, layout)
         tint(views, R.id.hw_bg, "surface")
+        views.setInt(
+            R.id.hw_bg,
+            "setImageAlpha",
+            HomeWidgets.bgAlphaPercent(context) * 255 / 100,
+        )
         activity(10, HomeWidgets.launchIntent(context, null))?.let {
             views.setOnClickPendingIntent(R.id.hw_root, it)
         }
