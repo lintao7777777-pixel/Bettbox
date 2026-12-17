@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:bett_box/common/common.dart';
 import 'package:bett_box/enum/enum.dart';
+import 'package:bett_box/plugins/app.dart';
 import 'package:bett_box/providers/config.dart';
 import 'package:bett_box/state.dart';
 import 'package:bett_box/views/wallpaper.dart';
@@ -50,6 +51,7 @@ class ThemeView extends ConsumerWidget {
       if (shouldShowHarmonyFont) const _HarmonyFontItem(),
       const _PhosphorIconsItem(),
       if (system.isWindows) const _TrayIconInvertItem(),
+      if (system.isAndroid) const _HomeWidgetOpacityItem(),
       const _TextScaleFactorItem(),
     ];
 
@@ -489,6 +491,86 @@ class _TrayIconInvertItem extends ConsumerWidget {
           await globalState.appController.updateTray(true);
         },
       ),
+    );
+  }
+}
+
+class _HomeWidgetOpacityItem extends StatefulWidget {
+  const _HomeWidgetOpacityItem();
+
+  @override
+  State<_HomeWidgetOpacityItem> createState() => _HomeWidgetOpacityItemState();
+}
+
+class _HomeWidgetOpacityItemState extends State<_HomeWidgetOpacityItem> {
+  double _percent = 100;
+
+  @override
+  void initState() {
+    super.initState();
+    app.getHomeWidgetBgAlpha().then((percent) {
+      if (mounted) {
+        setState(() {
+          _percent = percent.clamp(0, 100).toDouble();
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: ListItem(
+            leading: const AppIcon(Icons.opacity),
+            horizontalTitleGap: 12,
+            title: Text(
+              '桌面小组件背景不透明度',
+              style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 8, 16),
+          child: Row(
+            spacing: 12,
+            children: [
+              Expanded(
+                child: CommonSlider(
+                  min: 0,
+                  max: 100,
+                  divisions: 20,
+                  value: _percent,
+                  onChanged: (value) {
+                    setState(() {
+                      _percent = value;
+                    });
+                    unawaited(app.setHomeWidgetBgAlpha(value.round()));
+                  },
+                ),
+              ),
+              SizedBox(
+                width: 52,
+                child: Text(
+                  '${_percent.round()}%',
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: context.textTheme.labelLarge?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
