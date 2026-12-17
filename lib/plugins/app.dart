@@ -188,6 +188,14 @@ class App {
     return await methodChannel.invokeMethod<String>('consumeHomeWidgetAction');
   }
 
+  Future<int> getHomeWidgetBgAlpha() async {
+    return await methodChannel.invokeMethod<int>('getHomeWidgetBgAlpha') ?? 100;
+  }
+
+  Future<void> setHomeWidgetBgAlpha(int percent) async {
+    await methodChannel.invokeMethod<void>('setHomeWidgetBgAlpha', percent);
+  }
+
   Future<bool> installApk(String path) async {
     return await methodChannel.invokeMethod<bool>('installApk', path) ?? false;
   }
