@@ -243,6 +243,23 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
                 result.success(HomeWidgets.consumePendingAction())
             }
 
+            "getHomeWidgetBgAlpha" -> {
+                result.success(
+                    HomeWidgets.bgAlphaPercent(BettboxApplication.getAppContext()),
+                )
+            }
+
+            "setHomeWidgetBgAlpha" -> {
+                val percent = call.arguments as? Int
+                if (percent != null) {
+                    HomeWidgets.setBgAlphaPercent(
+                        BettboxApplication.getAppContext(),
+                        percent,
+                    )
+                }
+                result.success(null)
+            }
+
             "moveTaskToBack" -> {
                 activityRef?.get()?.moveTaskToBack(true)
                 result.success(true)
