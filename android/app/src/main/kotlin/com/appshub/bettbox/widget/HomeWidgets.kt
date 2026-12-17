@@ -65,6 +65,7 @@ class HomeWidgetSquareProvider : HomeWidgetProvider() {
 object HomeWidgets {
     private const val PREFS = "home_widget"
     private const val KEY_SNAPSHOT = "snapshot"
+    private const val KEY_BG_ALPHA_PERCENT = "bg_alpha_percent"
     const val EXTRA_ACTION = "bettbox.home_widget.action"
     const val ACTION_REFRESH = "refresh"
     const val ACTION_TOGGLE = "com.appshub.bettbox.home_widget.TOGGLE"
@@ -91,6 +92,19 @@ object HomeWidgets {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_SNAPSHOT, null)
             ?.let { runCatching { JSONObject(it) }.getOrNull() }
+
+    fun bgAlphaPercent(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getInt(KEY_BG_ALPHA_PERCENT, 100)
+            .coerceIn(0, 100)
+
+    fun setBgAlphaPercent(context: Context, percent: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit()
+            .putInt(KEY_BG_ALPHA_PERCENT, percent.coerceIn(0, 100))
+            .apply()
+        refreshAll(context)
+    }
 
     fun save(context: Context, data: String) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
